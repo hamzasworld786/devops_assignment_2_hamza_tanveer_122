@@ -129,6 +129,13 @@ def delete_student(students):
     else:
         print("  Deletion cancelled.")
 
+def print_menu():
+    print("\n===== Student Management System =====")
+    print("1. Add a student")
+    print("2. View all students")
+    print("3. Update student information")
+    print("4. Delete a student")
+    print("5. Exit")
 
 # ---------- Main menu ----------
 def main():
@@ -140,12 +147,7 @@ def main():
         "4": delete_student,
     }
     while True:
-        print("\n===== Student Management System =====")
-        print("1. Add a student")
-        print("2. View all students")
-        print("3. Update student information")
-        print("4. Delete a student")
-        print("5. Exit")
+        print_menu()
         choice = input("Choose an option (1-5): ").strip()
         if choice == "5":
             print("Goodbye!")
