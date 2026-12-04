@@ -119,6 +119,9 @@ def delete_student(students):
         print("  Student not found.")
         return
     confirm = input(f"  Delete '{students[student_id]['name']}'? (y/n): ").strip().lower()
+    if confirm not in ("y", "n"):
+        print("  Invalid input. Deletion cancelled.")
+        return
     if confirm == "y":
         del students[student_id]
         save_students(students)
