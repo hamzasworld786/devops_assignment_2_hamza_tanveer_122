@@ -103,7 +103,7 @@ def update_student(students):
         print("  Student not found.")
         return
     s = students[student_id]
-    print("  (Press Enter to keep the current value)")
+    print("  (Press Enter to keep the current value, or type a new one)")
     s["name"] = ask(f"Name [{s['name']}]: ", default=s["name"])
     s["age"] = ask_int(f"Age [{s['age']}]: ", 15, 100, default=s["age"])
     s["department"] = ask(f"Department [{s['department']}]: ", default=s["department"])
