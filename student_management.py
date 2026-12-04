@@ -68,6 +68,9 @@ def ask_gpa(prompt, default=None):
 def add_student(students):
     print("\n--- Add Student ---")
     student_id = ask("Student ID: ")
+    if not student_id.isalnum():
+        print("  Student ID must be alphanumeric.")
+        return
     if student_id in students:
         print("  A student with this ID already exists.")
         return
