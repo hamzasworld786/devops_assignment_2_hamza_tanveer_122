@@ -1,0 +1,31 @@
+services:
+  student-app:
+    build: .
+    image: student-management:latest
+    container_name: student-app
+    ports:
+      - "8080:5000"          # host:container  → port mapping ✅
+    environment:
+      - FLASK_ENV=production
+      - DATA_FILE=/data/students.json
+    volumes:
+      - app-data:/data
+    depends_on:
+      - student-db
+    restart: unless-stopped
+
+  student-db:
+    image: postgres:16-alpine
+    container_name: student-db
+    environment:
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: studentpass
+      POSTGRES_DB: studentdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  app-data:
+  db-data:
