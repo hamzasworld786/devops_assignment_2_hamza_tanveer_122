@@ -10,9 +10,6 @@ env/
 # App data (generated at runtime)
 students.json
 
-# Docker
-.dockerignore
-
 # Terraform
 terraform/.terraform/
 terraform/.terraform.lock.hcl
@@ -22,3 +19,12 @@ terraform/terraform.tfstate.backup
 # OS
 .DS_Store
 Thumbs.db
+
+# Screenshots
+*.png
+*.jpg
+*.jpeg
+
+# Word temp files
+~$*.docx
+*.docx
