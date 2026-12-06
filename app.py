@@ -38,7 +38,7 @@ def list_students():
         </tr>
         """
     return f"""
-    <h2>Student Management System</h2>
+    <h2>Student Management System — v2.0</h2>
     <form method="POST" action="/students/add">
         ID: <input name="id" required>
         Name: <input name="name" required>
