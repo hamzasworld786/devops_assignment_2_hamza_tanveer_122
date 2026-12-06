@@ -1,0 +1,34 @@
+---
+- name: Configure Student Management System environment
+  hosts: local
+  gather_facts: yes
+
+  tasks:
+    # Task 1: Install Python dependencies
+    - name: Install Flask and pytest via pip
+      ansible.builtin.pip:
+        name:
+          - Flask
+          - pytest
+        state: present
+        executable: pip3
+        break_system_packages: true
+
+    # Task 2: Create application environment configuration file
+    - name: Create app environment config file
+      ansible.builtin.copy:
+        content: |
+          FLASK_ENV=production
+          APP_NAME=Student Management System
+          APP_PORT=5000
+        dest: "{{ ansible_env.HOME }}/student-app.env"
+        mode: '0644'
+
+    - name: Show configuration file content
+      ansible.builtin.command: cat {{ ansible_env.HOME }}/student-app.env
+      register: config_output
+      changed_when: false
+
+    - name: Display config
+      ansible.builtin.debug:
+        var: config_output.stdout_lines
